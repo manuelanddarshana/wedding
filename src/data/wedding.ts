@@ -70,7 +70,7 @@ export const schedule: ScheduleItem[] = [
     date: '9 Feb',
     time: 'Morning',
     title: 'Wildlife Safari (voluntary) — Pobitora National Park',
-    note: 'Optional safari to see Assamese wildlife, including elephants and rhinos — see Travel & FAQ for booking details.',
+    note: 'Optional safari to see Assamese wildlife, including elephants and rhinos — see Travel & FAQ for details.',
   },
   {
     date: '9 Feb',
