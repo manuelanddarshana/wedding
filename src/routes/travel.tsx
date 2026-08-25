@@ -124,9 +124,9 @@ function Travel() {
             href={pobitoraSafariUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-block rounded-full border border-[var(--strawberry-deep)] px-6 py-2.5 text-sm font-medium text-[var(--strawberry-deep)] transition-colors hover:bg-[var(--strawberry-mist)]"
+            className="inline-block text-sm font-medium text-[var(--matcha-deep)] underline underline-offset-2 hover:text-[var(--strawberry-deep)]"
           >
-            Book the Pobitora Safari
+            More information on the Pobitora Safari ↗
           </a>
         </Section>
 
