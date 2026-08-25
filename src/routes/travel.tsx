@@ -118,8 +118,11 @@ function Travel() {
           </p>
         </Section>
 
-        <Section title="Wildlife Safari — Pobitora National Park">
-          <p>{pobitoraSafariDetails}</p>
+        <Section title="After the wedding">
+          <p>
+            <strong className="text-[var(--ink)]">9 February — Pobitora Wildlife Safari:</strong>{' '}
+            {pobitoraSafariDetails}
+          </p>
           <a
             href={pobitoraSafariUrl}
             target="_blank"
@@ -128,10 +131,7 @@ function Travel() {
           >
             More information on the Pobitora Safari ↗
           </a>
-        </Section>
-
-        <Section title="After the wedding">
-          <p>
+          <p className="pt-4">
             <strong className="text-[var(--ink)]">10–13 February — Meghalaya:</strong>{' '}
             {meghalayaDetails}
           </p>
