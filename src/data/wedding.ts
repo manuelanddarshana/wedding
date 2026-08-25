@@ -68,13 +68,13 @@ export const schedule: ScheduleItem[] = [
   },
   {
     date: '9 Feb',
-    time: 'Morning',
+    time: 'All day',
     title: 'Wildlife Safari (voluntary) — Pobitora National Park',
-    note: 'Optional safari to see Assamese wildlife, including elephants and rhinos — see Travel & FAQ for details.',
+    note: 'A full-day trip to see Assamese wildlife, including elephants and rhinos — optional, see Travel & FAQ for details. Alternative for those not joining: return to Guwahati directly.',
   },
   {
     date: '9 Feb',
-    time: 'Rest of day',
+    time: 'All day',
     title: 'Return to Guwahati, chill-out day',
   },
   ...postWeddingSchedule,
@@ -174,7 +174,7 @@ export const events: EventInfo[] = [
 ]
 
 export const pobitoraSafariDetails =
-  "For anyone who'd like to see Assamese wildlife — including elephants and rhinos — we'll organize a voluntary safari at Pobitora National Park on the morning of 9 February. The safari itself is ₹6,300 per person (currently around 55€), plus a bit extra for transport."
+  "For anyone who'd like to see Assamese wildlife — including elephants and rhinos — we'll organize a voluntary full-day trip to Pobitora National Park on 9 February. Those not joining can instead return to Guwahati directly that day. The safari itself is ₹6,300 per person (currently around 55€), plus a bit extra for transport."
 
 export const pobitoraSafariUrl =
   'https://www.pobitorawildlifesanctuary.in/online-pobitora-safari-booking.php'
