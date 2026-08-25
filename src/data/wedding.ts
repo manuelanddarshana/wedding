@@ -54,12 +54,6 @@ export const schedule: ScheduleItem[] = [
     place: 'Aroohan Serenity Resort',
   },
   {
-    date: '7 Feb',
-    time: 'Evening',
-    title: 'Bonfire get-together',
-    place: 'Aroohan Serenity Resort',
-  },
-  {
     date: '8 Feb',
     time: 'Daytime',
     title: 'Wedding Day — Traditional Assamese Wedding',
@@ -74,7 +68,13 @@ export const schedule: ScheduleItem[] = [
   },
   {
     date: '9 Feb',
-    time: 'All day',
+    time: 'Morning',
+    title: 'Wildlife Safari (voluntary) — Pobitora National Park',
+    note: 'Optional safari to see Assamese wildlife, including elephants and rhinos — see Travel & FAQ for booking details.',
+  },
+  {
+    date: '9 Feb',
+    time: 'Rest of day',
     title: 'Return to Guwahati, chill-out day',
   },
   ...postWeddingSchedule,
@@ -172,6 +172,12 @@ export const events: EventInfo[] = [
     pinterestUrl: 'https://www.pinterest.de/sciencebyteswithliza/sangeet-and-cocktail/',
   },
 ]
+
+export const pobitoraSafariDetails =
+  "For anyone who'd like to see Assamese wildlife — including elephants and rhinos — we'll organize a voluntary safari at Pobitora National Park on the morning of 9 February. The safari itself is ₹6,300 per person (currently around 55€), plus a bit extra for transport."
+
+export const pobitoraSafariUrl =
+  'https://www.pobitorawildlifesanctuary.in/online-pobitora-safari-booking.php'
 
 export const meghalayaDetails =
   'We are organising a joint trip with a bus/car convoy leaving together from Guwahati, with hotels and guides arranged. We will explore the beautiful landscape of Meghalaya (home of the clouds), including waterfalls, caves, and sunrises. Costs are not finalized but should be approx. 100–130€ per person.'

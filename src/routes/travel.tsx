@@ -7,6 +7,8 @@ import { PinterestBoard } from '@/components/PinterestBoard'
 import {
   rsvpUrl,
   visaUrl,
+  pobitoraSafariDetails,
+  pobitoraSafariUrl,
   meghalayaDetails,
   meghalayaPinterestUrl,
   goaDetails,
@@ -114,6 +116,18 @@ function Travel() {
             We're also happy to help arranging accommodation outside these
             dates depending on your plans.
           </p>
+        </Section>
+
+        <Section title="Wildlife Safari — Pobitora National Park">
+          <p>{pobitoraSafariDetails}</p>
+          <a
+            href={pobitoraSafariUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-block rounded-full border border-[var(--strawberry-deep)] px-6 py-2.5 text-sm font-medium text-[var(--strawberry-deep)] transition-colors hover:bg-[var(--strawberry-mist)]"
+          >
+            Book the Pobitora Safari
+          </a>
         </Section>
 
         <Section title="After the wedding">
