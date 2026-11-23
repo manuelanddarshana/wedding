@@ -9,9 +9,35 @@ export type ScheduleItem = {
 
 export const postWeddingSchedule: ScheduleItem[] = [
   {
-    date: '10–13 Feb',
-    time: 'Trip',
-    title: 'Meghalaya (Shillong)',
+    date: '9 Feb',
+    time: 'All day',
+    title: 'Back to Guwahati, calming down from the party',
+  },
+  {
+    date: '10 Feb',
+    time: 'All day',
+    title: 'Pobitora Sanctuary — rhinos and elephants',
+    note: 'With a stopover at Panikhaiti. Voluntary, see Travel & FAQ for details.',
+    optional: true,
+  },
+  {
+    date: '11 Feb',
+    time: 'Day & evening',
+    title: 'Amchong tea estate and sunset Brahmaputra cruise',
+    note: 'Tea estate visit during the day, river cruise in the late afternoon/evening, with the option of dinner together.',
+    optional: true,
+  },
+  {
+    date: '12 Feb',
+    time: 'Day',
+    title: 'Brahmaputra Heritage Center and riverfront walk',
+    note: 'Late lunch at Michinga for local, tribal and northeastern food.',
+    optional: true,
+  },
+  {
+    date: '13 Feb',
+    time: 'Break day',
+    title: 'Souvenir and clothes shopping, or head back to Germany',
     optional: true,
   },
   {
@@ -65,17 +91,6 @@ export const schedule: ScheduleItem[] = [
     title: 'Cocktail Party & Sangeet',
     place: 'Aroohan Serenity Resort',
     note: 'Dance and music performances',
-  },
-  {
-    date: '9 Feb',
-    time: 'All day',
-    title: 'Wildlife Safari (voluntary) — Pobitora National Park',
-    note: 'A full-day trip to see Assamese wildlife, including elephants and rhinos — optional, see Travel & FAQ for details. Alternative for those not joining: return to Guwahati directly.',
-  },
-  {
-    date: '9 Feb',
-    time: 'All day',
-    title: 'Return to Guwahati, chill-out day',
   },
   ...postWeddingSchedule,
 ]
@@ -174,16 +189,32 @@ export const events: EventInfo[] = [
 ]
 
 export const pobitoraSafariDetails =
-  "For anyone who'd like to see Assamese wildlife — including elephants and rhinos — we'll organize a voluntary full-day trip to Pobitora National Park on 9 February. Those not joining can instead return to Guwahati directly that day. The safari itself is ₹6,300 per person (currently around 55€), plus a bit extra for transport."
+  "For anyone who'd like to see Assamese wildlife — including elephants and rhinos — we'll organize a voluntary full-day trip to Pobitora National Park on 10 February, with a stopover at Panikhaiti on the way. The safari itself is ₹6,300 per person (currently around 55€), plus a bit extra for transport."
 
 export const pobitoraSafariUrl =
   'https://www.pobitorawildlifesanctuary.in/online-pobitora-safari-booking.php'
 
-export const meghalayaDetails =
-  'We are organising a joint trip with a bus/car convoy leaving together from Guwahati, with hotels and guides arranged. We will explore the beautiful landscape of Meghalaya (home of the clouds), including waterfalls, caves, and sunrises. Costs are not finalized but should be approx. 100–130€ per person.'
+export const guwahatiProgramme = [
+  { day: '9 February', text: 'Back in Guwahati, calming down from the party.' },
+  {
+    day: '10 February',
+    text: 'Pobitora Sanctuary to see rhinos and elephants (see above), with a stopover at Panikhaiti.',
+  },
+  {
+    day: '11 February',
+    text: 'Daytime visit to the Amchong tea estate, and a sunset river cruise on the Brahmaputra in the late afternoon/evening, with the option of dinner together.',
+  },
+  {
+    day: '12 February',
+    text: 'Day visit to the Brahmaputra Heritage Center, a walk along the riverfront, and a late lunch at Michinga for local, tribal and northeastern food.',
+  },
+  {
+    day: '13 February',
+    text: 'Break day: souvenir and clothes shopping, or head back to Germany.',
+  },
+]
 
-export const meghalayaPinterestUrl =
-  'https://www.pinterest.de/sciencebyteswithliza/meghalaya-2027/'
+export const airbnbUrl = 'https://www.airbnb.de/rooms/1363082125120794484'
 
 export const goaDetails =
   'Not planned in detail yet. We will probably settle on a shared beach/area together depending on how many people join.'
@@ -222,7 +253,7 @@ export const cultureSections: CultureSection[] = [
     teaser: 'Assamese culinary tradition, distinct from North and South Indian cuisine.',
     paragraphs: [
       'Assamese food differs noticeably from typical North Indian cuisine. It features a wide variety of vegetables, fermented dishes, and fish, and is generally less heavily spiced than the North Indian dishes known in the West. Assam tea, meanwhile, is strong and traditionally served with milk, sugar, and spices.',
-      "Given how diverse the Northeast is, the food changes a lot from state to state too. Naga cuisine, for example, is known for its use of pork, bamboo shoot, and very hot chillies, and can be found in Guwahati. On our trip, we'll also get to try food from Meghalaya, known among other things for its own take on smoked meats and rice dishes.",
+      "Given how diverse the Northeast is, the food changes a lot from state to state too. Naga cuisine, for example, is known for its use of pork, bamboo shoot, and very hot chillies, and can be found in Guwahati. After the wedding, we'll also get to try local, tribal and northeastern food in Guwahati.",
     ],
   },
   {

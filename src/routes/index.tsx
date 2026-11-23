@@ -103,7 +103,7 @@ function Home() {
 
         <section className="mt-24 rounded-2xl border border-[var(--strawberry-soft)] bg-[var(--strawberry-mist)] p-8 text-center">
           <h3 className="font-display text-2xl text-[var(--strawberry-deep)]">
-            Staying on for the Meghalaya trip or Goa afterwards?
+            Staying on in Guwahati or heading to Goa afterwards?
           </h3>
           <p className="mt-2 text-[var(--ink-soft)]">
             Post-wedding travel, accommodation, flights, and visa details are on the

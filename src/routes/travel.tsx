@@ -9,8 +9,8 @@ import {
   visaUrl,
   pobitoraSafariDetails,
   pobitoraSafariUrl,
-  meghalayaDetails,
-  meghalayaPinterestUrl,
+  guwahatiProgramme,
+  airbnbUrl,
   goaDetails,
   goaPinterestUrl,
 } from '@/data/wedding'
@@ -45,8 +45,8 @@ function Travel() {
         <Section title="RSVP">
           <p>
             We need to confirm venues and food, so please send a definitive
-            confirmation of your attendance at the wedding and the Meghalaya
-            trip by mid-September. It takes about a minute.
+            confirmation of your attendance at the wedding and the programme
+            afterwards by mid-September. It takes about a minute.
           </p>
           <a
             href={rsvpUrl}
@@ -61,8 +61,7 @@ function Travel() {
         <Section title="Weather">
           <p>
             Sunny and warm during the day in Guwahati, around 25–27°C, and
-            mild at night (also see dresscode recommendations). Shillong is cooler,
-            and can be quite cold at night, so pack something warmer for Meghalaya.
+            mild at night (also see dresscode recommendations).
           </p>
         </Section>
 
@@ -101,26 +100,43 @@ function Travel() {
 
         <Section title="Accommodation">
           <p>
-            We are booking three nights: check-in 6 February, check-out 9
-            February.
-          </p>
-          <p>
-            <strong className="text-[var(--ink)]">6–7 Feb (Sat–Sun), 1 night:</strong>{' '}
-            close to the Kalita home.
+            We will book accommodation for everyone who needs it for the night
+            of 6–7 February in{' '}
+            <a
+              href={airbnbUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-[var(--matcha-deep)] underline underline-offset-2 hover:text-[var(--strawberry-deep)]"
+            >
+              these apartments ↗
+            </a>{' '}
+            (cost covered by us). They are a 2 minute walk from the Kalita
+            home, where the events on the first two days take place. This part
+            of the city is a bit quieter, but the city center is easy to reach
+            with a 15 minute Uber ride (around 1–2€).
           </p>
           <p>
             <strong className="text-[var(--ink)]">7–9 Feb (Sun–Tue), 2 nights:</strong>{' '}
             within Aroohan Serenity Resort or close by.
           </p>
           <p>
-            We're also happy to help arranging accommodation outside these
-            dates depending on your plans.
+            Guwahati is a big city, so there are plenty of other
+            accommodations you can book yourself. For the programme after the
+            wedding (9–13 February), it's no longer necessary to stay close by,
+            so feel free to find something elsewhere according to your plans.
+          </p>
+          <p>
+            If you'd like us to book these apartments for further days before
+            or after the wedding, please fill out the RSVP form above. The cost
+            should be a bit cheaper than listed on Airbnb; we expect roughly
+            10–20€ per person per night, depending on how we fill the
+            apartments.
           </p>
         </Section>
 
         <Section title="After the wedding">
           <p>
-            <strong className="text-[var(--ink)]">9 February — Pobitora Wildlife Safari:</strong>{' '}
+            <strong className="text-[var(--ink)]">10 February — Pobitora Wildlife Safari:</strong>{' '}
             {pobitoraSafariDetails}
           </p>
           <a
@@ -132,18 +148,16 @@ function Travel() {
             More information on the Pobitora Safari ↗
           </a>
           <p className="pt-4">
-            <strong className="text-[var(--ink)]">10–13 February — Meghalaya:</strong>{' '}
-            {meghalayaDetails}
+            <strong className="text-[var(--ink)]">9–13 February — Guwahati:</strong>
           </p>
-          <PinterestBoard url={meghalayaPinterestUrl} />
-          <a
-            href={meghalayaPinterestUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-block text-sm font-medium text-[var(--matcha-deep)] underline underline-offset-2 hover:text-[var(--strawberry-deep)]"
-          >
-            Open Meghalaya board on Pinterest ↗
-          </a>
+          <ul className="list-disc space-y-2 pl-5">
+            {guwahatiProgramme.map((item) => (
+              <li key={item.day}>
+                <strong className="text-[var(--ink)]">{item.day}:</strong>{' '}
+                {item.text}
+              </li>
+            ))}
+          </ul>
           <p className="pt-4">
             <strong className="text-[var(--ink)]">14 February onward — Goa:</strong>{' '}
             {goaDetails}
