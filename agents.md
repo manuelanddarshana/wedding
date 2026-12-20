@@ -10,7 +10,7 @@ see `prerender` in `vite.config.ts`) and deployed to GitHub Pages via
 - `/` (`src/routes/index.tsx`) — hero + wedding schedule + venue cards
 - `/events` (`src/routes/events.tsx`) — per-event dress code info
 - `/travel` (`src/routes/travel.tsx`) — post-wedding trip, accommodation,
-  flights, visa, weather, RSVP
+  flights, visa, weather (RSVP section removed for now; `rsvpUrl` kept in data)
 - `/culture` (`src/routes/culture.tsx`) — Assam, Guwahati, and food
   background (real copy); "The Assamese Wedding" section is still a
   placeholder (title + teaser, no `paragraphs`) as of Aug 2026

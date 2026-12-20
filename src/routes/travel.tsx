@@ -5,7 +5,6 @@ import { LeafSprig } from '@/components/Motifs'
 import { Section } from '@/components/Section'
 import { PinterestBoard } from '@/components/PinterestBoard'
 import {
-  rsvpUrl,
   visaUrl,
   pobitoraSafariDetails,
   pobitoraSafariUrl,
@@ -41,22 +40,6 @@ function Travel() {
         <p className="rise rise-3 mt-4 text-[var(--ink-soft)]">
           Getting to Guwahati and staying on afterwards
         </p>
-
-        <Section title="RSVP">
-          <p>
-            We need to confirm venues and food, so please send a definitive
-            confirmation of your attendance at the wedding and the programme
-            afterwards by mid-September. It takes about a minute.
-          </p>
-          <a
-            href={rsvpUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-block rounded-full bg-[var(--strawberry-deep)] px-7 py-3 text-sm font-medium tracking-wide text-[var(--cream)] transition-transform hover:-translate-y-0.5"
-          >
-            Fill out the RSVP form
-          </a>
-        </Section>
 
         <Section title="Weather">
           <p>
@@ -127,7 +110,7 @@ function Travel() {
           </p>
           <p>
             If you'd like us to book these apartments for further days before
-            or after the wedding, please fill out the RSVP form above. The cost
+            or after the wedding, please let us know. The cost
             should be a bit cheaper than listed on Airbnb; we expect roughly
             10–20€ per person per night, depending on how we fill the
             apartments.

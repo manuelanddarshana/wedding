@@ -3,7 +3,7 @@ import { SiteNav } from '@/components/SiteNav'
 import { SiteFooter } from '@/components/SiteFooter'
 import { LeafSprig, BerryCluster } from '@/components/Motifs'
 import { Timeline } from '@/components/Timeline'
-import { schedule, venues, rsvpUrl } from '@/data/wedding'
+import { schedule, venues } from '@/data/wedding'
 import banner from '@/assets/strawberry_matcha_banner.webp'
 
 export const Route = createFileRoute('/')({
@@ -46,14 +46,6 @@ function Home() {
             6 – 8 February · Guwahati, Assam, India
           </p>
           <div className="rise rise-4 mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a
-              href={rsvpUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-full bg-[var(--strawberry-deep)] px-7 py-3 text-sm font-medium tracking-wide text-[var(--cream)] transition-transform hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[var(--strawberry-soft)]"
-            >
-              RSVP by mid-September
-            </a>
             <Link
               to="/travel"
               className="rounded-full border border-[var(--matcha)] px-7 py-3 text-sm font-medium tracking-wide text-[var(--matcha-deep)] transition-colors hover:bg-[var(--matcha-mist)]"
