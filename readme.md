@@ -40,5 +40,9 @@ changed back to `/`.
 
 - `src/routes/index.tsx` — landing page and wedding-day schedule
 - `src/routes/travel.tsx` — Travel & FAQ page
-- `src/data/wedding.ts` — schedule, venues, and links (RSVP form, e-Visa)
+- `src/routes/app.tsx` — installable guest app for phones, at
+  <https://manuelanddarshana.github.io/wedding/app/> (manifest, service
+  worker and icons in `public/`)
+- `src/data/wedding.ts` — schedule, venues, links, and guest app content
+  (`appUpdates`, `extraPlaces`, `contacts`)
 - `src/components/` — shared nav, footer, and decorative motifs

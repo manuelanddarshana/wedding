@@ -1,0 +1,38 @@
+<!doctype html>
+<!--
+  Source for the guest app icons in public/icons/. Rendered with headless
+  Chrome at 512, 192 and 180 px (see agents.md). Content stays inside the
+  central ~70% so it survives Android's maskable-icon crop.
+-->
+<html>
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; }
+  body { background: #fbf7ef; display: grid; place-items: center; }
+  .disc {
+    width: 70vw; height: 70vw; border-radius: 50%;
+    background: #fbeeee; position: relative;
+    display: grid; place-items: center;
+  }
+  .mono {
+    font-family: 'Fraunces', Georgia, serif; font-weight: 500;
+    font-size: 25vw; color: #b9445d; letter-spacing: -0.02em;
+    line-height: 1; transform: translateY(-1vw);
+  }
+  .mono span { color: #4a5a3a; font-size: 0.8em; margin: 0 0.02em; }
+  svg { position: absolute; width: 18vw; height: 18vw; right: 6vw; top: 3vw; }
+</style>
+</head>
+<body>
+  <div class="disc">
+    <div class="mono">D<span>&amp;</span>M</div>
+    <svg viewBox="0 0 100 100" fill="none">
+      <circle cx="30" cy="40" r="14" fill="#f3d2d8"/>
+      <circle cx="55" cy="28" r="10" fill="#d8637a"/>
+      <circle cx="62" cy="55" r="16" fill="#f3d2d8"/>
+      <path d="M45 20C45 20 50 8 62 10" stroke="#8aa070" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </div>
+</body>
+</html>

@@ -5,7 +5,7 @@
 TanStack Start app (file-based routing via `@tanstack/react-router`),
 statically prerendered (no server functions, no Node runtime needed —
 see `prerender` in `vite.config.ts`) and deployed to GitHub Pages via
-`.github/workflows/deploy.yml`. Four routes:
+`.github/workflows/deploy.yml`. Five routes:
 
 - `/` (`src/routes/index.tsx`) — hero + wedding schedule + venue cards
 - `/events` (`src/routes/events.tsx`) — per-event dress code info
@@ -14,6 +14,9 @@ see `prerender` in `vite.config.ts`) and deployed to GitHub Pages via
 - `/culture` (`src/routes/culture.tsx`) — Assam, Guwahati, and food
   background (real copy); "The Assamese Wedding" section is still a
   placeholder (title + teaser, no `paragraphs`) as of Aug 2026
+
+- `/app` (`src/routes/app.tsx`) — compact guest app for phones (see
+  "Guest app" below), linked from the site footer
 
 `src/routes/__root.tsx` sets up the HTML shell and page metadata.
 `src/router.tsx` wires the generated route tree (`src/routeTree.gen.ts`,
@@ -31,6 +34,32 @@ components, so dates or links can be updated in one place.
 embeds a Pinterest board via their official `pinit.js` widget (the one
 external script/embed on the site) — used on `/events` and `/travel` for
 outfit/mood-board inspiration, always paired with a plain fallback link.
+
+## Guest app (/app)
+
+An installable PWA (no app store, no backend): guests open
+`/wedding/app/` and use "Install app" (Android) or Share → "Add to Home
+Screen" (iOS). Tabs: Home (countdown / today / next up, computed client-side
+in India time from `schedule` + `weddingYear`, plus `appUpdates`),
+Schedule, Places (`venues` + `extraPlaces`), Info (weather, visa,
+`contacts` — hidden while empty — and short dress codes from `events`).
+
+- Only `/app` links the manifest (via its route `head`), so only it offers
+  install; manifest `scope` is `/wedding/app/`, links out to the full site
+  open in the in-app browser view.
+- `public/app.webmanifest`, `public/app-sw.js` (service worker:
+  network-first with a 4 s timeout for pages, cache-first for hashed
+  `/assets/` and Google Fonts) and `public/icons/` are copied as-is to the
+  build. Pushed content updates reach installed apps on their next open;
+  no SW change needed. Bump `CACHE` in the SW only if the caching logic
+  changes.
+- To announce something, add an entry at the top of `appUpdates` in
+  `src/data/wedding.ts`. There are no push notifications, so post urgent
+  things in WhatsApp too.
+- Icons are rendered from `scripts/app-icon.html` with headless Chrome:
+  screenshot at 512×512 for `icon-512.png`, then scale that image down for
+  `icon-192.png` and `apple-touch-icon.png` (180) — headless Chrome won't
+  render a window narrower than ~500 px directly.
 
 ## Styling
 

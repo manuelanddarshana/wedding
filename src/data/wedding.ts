@@ -261,3 +261,45 @@ export const cultureSections: CultureSection[] = [
     teaser: 'The rituals and traditions behind the ceremony itself.',
   },
 ]
+
+// ---------------------------------------------------------------------------
+// Guest app (/app): compact, installable version of the site for phones.
+// ---------------------------------------------------------------------------
+
+// Year of the wedding; schedule `date` strings ("6 Feb") don't carry one.
+// Used by the guest app to work out "today" / "next up" (in India time).
+export const weddingYear = 2027
+
+// Short news items shown at the top of the guest app, newest first. Add an
+// entry here (and push) to announce a change — guests see it the next time
+// they open the app. For anything urgent, also post in the WhatsApp group.
+export type AppUpdate = { date: string; text: string }
+
+export const appUpdates: AppUpdate[] = [
+  {
+    date: '20 Dec',
+    text: 'Welcome to the guest app! Schedule, places and practical info in one spot. We will post any changes here.',
+  },
+]
+
+// Places listed in the guest app, in addition to `venues`.
+export const extraPlaces = [
+  {
+    name: 'Guest apartments',
+    address: '2 minute walk from the Kalita home (night of 6–7 Feb)',
+    mapsUrl: airbnbUrl,
+    linkLabel: 'View on Airbnb ↗',
+  },
+  {
+    name: 'Guwahati Airport (GAU)',
+    address: 'Lokpriya Gopinath Bordoloi International Airport, Borjhar',
+    mapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Lokpriya+Gopinath+Bordoloi+International+Airport',
+  },
+]
+
+// Contact people shown in the guest app (hidden while empty). Phone numbers
+// in international format, e.g. '+49 151 2345678'; `whatsapp` adds a chat link.
+export type Contact = { name: string; role: string; phone: string; whatsapp?: boolean }
+
+export const contacts: Contact[] = []
