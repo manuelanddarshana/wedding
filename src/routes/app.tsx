@@ -9,6 +9,7 @@ import {
   extraPlaces,
   events,
   appUpdates,
+  appIntro,
   contacts,
   visaUrl,
   weddingYear,
@@ -119,6 +120,7 @@ function GuestApp() {
 function HomeTab({ onNavigate }: { onNavigate: (t: Tab) => void }) {
   return (
     <div className="space-y-6">
+      <p className="text-[var(--ink-soft)]">{appIntro}</p>
       <InstallHint />
       <NextUp onNavigate={onNavigate} />
 
@@ -136,6 +138,19 @@ function HomeTab({ onNavigate }: { onNavigate: (t: Tab) => void }) {
                 {u.date}
               </p>
               <p className="mt-1 text-[var(--ink)]">{u.text}</p>
+              {u.place && (
+                <a
+                  href={u.place.mapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[var(--matcha-mist)] px-4 py-2 text-sm font-medium text-[var(--matcha-deep)]"
+                >
+                  <span className="h-4 w-4">
+                    <PinIcon />
+                  </span>
+                  {u.place.name} ↗
+                </a>
+              )}
             </li>
           ))}
         </ul>
@@ -315,11 +330,16 @@ function InfoTab() {
         </div>
       </div>
 
-      {contacts.length > 0 && (
-        <div>
-          <h2 className="font-display text-2xl text-[var(--matcha-deep)]">
-            Contacts
-          </h2>
+      <div>
+        <h2 className="font-display text-2xl text-[var(--matcha-deep)]">
+          Contacts
+        </h2>
+        {contacts.length === 0 ? (
+          <p className="mt-4 rounded-2xl bg-[var(--matcha-mist)] p-4 text-sm text-[var(--ink-soft)]">
+            The drivers' contacts, e.g. for coordinating your airport pickup,
+            will be added here closer to the wedding.
+          </p>
+        ) : (
           <ul className="mt-4 space-y-3">
             {contacts.map((c) => {
               const digits = c.phone.replace(/[^\d+]/g, '')
@@ -354,8 +374,8 @@ function InfoTab() {
               )
             })}
           </ul>
-        </div>
-      )}
+        )}
+      </div>
 
       <div>
         <h2 className="font-display text-2xl text-[var(--matcha-deep)]">

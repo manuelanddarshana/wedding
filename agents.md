@@ -40,9 +40,9 @@ outfit/mood-board inspiration, always paired with a plain fallback link.
 An installable PWA (no app store, no backend): guests open
 `/wedding/app/` and use "Install app" (Android) or Share → "Add to Home
 Screen" (iOS). Tabs: Home (countdown / today / next up, computed client-side
-in India time from `schedule` + `weddingYear`, plus `appUpdates`),
+in India time from `schedule` + `weddingYear`, plus the `appIntro` explainer and `appUpdates`, which can carry a map link for meeting points),
 Schedule, Places (`venues` + `extraPlaces`), Info (weather, visa,
-`contacts` — hidden while empty — and short dress codes from `events`).
+`contacts` — a "coming soon" note while empty — and short dress codes from `events`).
 
 - Only `/app` links the manifest (via its route `head`), so only it offers
   install; manifest `scope` is `/wedding/app/`, links out to the full site

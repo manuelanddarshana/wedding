@@ -270,26 +270,38 @@ export const cultureSections: CultureSection[] = [
 // Used by the guest app to work out "today" / "next up" (in India time).
 export const weddingYear = 2027
 
-// Short news items shown at the top of the guest app, newest first. Add an
+// Short explainer at the top of the guest app's Home tab.
+export const appIntro =
+  "This app shows each day's schedule, with locations and meeting times. For the day trips after the wedding, we'll post here when and where to meet, with the location. You'll also find the drivers' contacts here, e.g. for coordinating your airport pickup."
+
+// Short news items shown on the guest app's Home tab, newest first. Add an
 // entry here (and push) to announce a change — guests see it the next time
 // they open the app. For anything urgent, also post in the WhatsApp group.
-export type AppUpdate = { date: string; text: string }
+// Optional `place` adds a map button, e.g. for a meeting point:
+//   { date: '10 Feb', text: 'Pobitora: meet at 7:00 at the resort gate.',
+//     place: { name: 'Resort gate', mapsUrl: 'https://maps.app.goo.gl/…' } }
+export type AppUpdate = {
+  date: string
+  text: string
+  place?: { name: string; mapsUrl: string }
+}
 
 export const appUpdates: AppUpdate[] = [
   {
     date: '20 Dec',
-    text: 'Welcome to the guest app! Schedule, places and practical info in one spot. We will post any changes here.',
+    text: 'Welcome to the guest app, which collects the schedule, places and practical information. We will post any changes here.',
   },
 ]
 
 // Places listed in the guest app, in addition to `venues`.
-export const extraPlaces = [
-  {
-    name: 'Guest apartments',
-    address: '2 minute walk from the Kalita home (night of 6–7 Feb)',
-    mapsUrl: airbnbUrl,
-    linkLabel: 'View on Airbnb ↗',
-  },
+export type Place = {
+  name: string
+  address: string
+  mapsUrl: string
+  linkLabel?: string // defaults to "Open in Google Maps ↗"
+}
+
+export const extraPlaces: Place[] = [
   {
     name: 'Guwahati Airport (GAU)',
     address: 'Lokpriya Gopinath Bordoloi International Airport, Borjhar',
@@ -298,7 +310,8 @@ export const extraPlaces = [
   },
 ]
 
-// Contact people shown in the guest app (hidden while empty). Phone numbers
+// Contact people (e.g. drivers) shown in the guest app's Info tab; a
+// "coming soon" note is shown while empty. Phone numbers
 // in international format, e.g. '+49 151 2345678'; `whatsapp` adds a chat link.
 export type Contact = { name: string; role: string; phone: string; whatsapp?: boolean }
 
