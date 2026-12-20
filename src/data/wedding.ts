@@ -316,3 +316,8 @@ export const extraPlaces: Place[] = [
 export type Contact = { name: string; role: string; phone: string; whatsapp?: boolean }
 
 export const contacts: Contact[] = []
+
+// Weather / packing advice, shown on the Travel & FAQ page and in the
+// guest app's FAQ.
+export const weatherNote =
+  'Days in Guwahati in February are usually pleasant, around 20–25°C, but mornings and evenings can get quite cool, sometimes down to about 10°C, and it is cooler out in the open and by the river. Please pack some warmer clothes as a backup: a sweater or light jacket, and a shawl or wrap for the evening events.'

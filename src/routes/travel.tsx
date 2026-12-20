@@ -6,6 +6,7 @@ import { Section } from '@/components/Section'
 import { PinterestBoard } from '@/components/PinterestBoard'
 import {
   visaUrl,
+  weatherNote,
   pobitoraSafariDetails,
   pobitoraSafariUrl,
   guwahatiProgramme,
@@ -42,10 +43,7 @@ function Travel() {
         </p>
 
         <Section title="Weather">
-          <p>
-            Sunny and warm during the day in Guwahati, around 25–27°C, and
-            mild at night (also see dresscode recommendations).
-          </p>
+          <p>{weatherNote}</p>
         </Section>
 
         <Section title="Visa">

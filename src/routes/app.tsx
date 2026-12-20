@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { Timeline } from '@/components/Timeline'
 import { InstallHint } from '@/components/InstallHint'
 import { BerryCluster } from '@/components/Motifs'
@@ -12,8 +12,11 @@ import {
   appIntro,
   contacts,
   visaUrl,
+  weatherNote,
+  dressCodeNotes,
   weddingYear,
   type ScheduleItem,
+  type Place,
 } from '@/data/wedding'
 
 // Compact, installable guest app (PWA). The manifest and service worker
@@ -25,7 +28,7 @@ const base = import.meta.env.BASE_URL // '/wedding/'
 export const Route = createFileRoute('/app')({
   head: () => ({
     meta: [
-      { title: 'D & M · Guest app' },
+      { title: 'D&M wedding' },
       {
         name: 'viewport',
         content: 'width=device-width, initial-scale=1, viewport-fit=cover',
@@ -33,7 +36,7 @@ export const Route = createFileRoute('/app')({
       { name: 'theme-color', content: '#fbf7ef' },
       { name: 'apple-mobile-web-app-capable', content: 'yes' },
       { name: 'mobile-web-app-capable', content: 'yes' },
-      { name: 'apple-mobile-web-app-title', content: 'D & M' },
+      { name: 'apple-mobile-web-app-title', content: 'D&M wedding' },
       { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
     ],
     links: [
@@ -45,13 +48,13 @@ export const Route = createFileRoute('/app')({
   component: GuestApp,
 })
 
-type Tab = 'home' | 'schedule' | 'places' | 'info'
+type Tab = 'home' | 'schedule' | 'places' | 'faq'
 
 const tabs: { id: Tab; label: string; icon: React.ReactNode }[] = [
   { id: 'home', label: 'Home', icon: <HomeIcon /> },
   { id: 'schedule', label: 'Schedule', icon: <CalendarIcon /> },
-  { id: 'places', label: 'Places', icon: <PinIcon /> },
-  { id: 'info', label: 'Info', icon: <InfoIcon /> },
+  { id: 'places', label: 'Places & Contacts', icon: <PinIcon /> },
+  { id: 'faq', label: 'FAQ', icon: <FaqIcon /> },
 ]
 
 function GuestApp() {
@@ -87,7 +90,7 @@ function GuestApp() {
         {tab === 'home' && <HomeTab onNavigate={select} />}
         {tab === 'schedule' && <ScheduleTab />}
         {tab === 'places' && <PlacesTab />}
-        {tab === 'info' && <InfoTab />}
+        {tab === 'faq' && <FaqTab />}
       </main>
 
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--matcha-soft)] bg-[var(--cream)]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
@@ -98,7 +101,7 @@ function GuestApp() {
                 type="button"
                 onClick={() => select(t.id)}
                 aria-current={tab === t.id ? 'page' : undefined}
-                className={`flex w-full flex-col items-center gap-1 py-2.5 text-[11px] font-medium tracking-wide transition-colors ${
+                className={`flex h-full w-full flex-col items-center justify-start gap-1 px-1 py-2.5 text-center text-[11px] font-medium leading-tight tracking-wide transition-colors ${
                   tab === t.id
                     ? 'text-[var(--strawberry-deep)]'
                     : 'text-[var(--ink-soft)]'
@@ -266,68 +269,36 @@ function ScheduleTab() {
   )
 }
 
-// --- Places ----------------------------------------------------------------
+// --- Places & Contacts -----------------------------------------------------
 
 function PlacesTab() {
-  const places = [
-    ...venues.map((v) => ({ ...v, linkLabel: 'Open in Google Maps ↗' })),
-    ...extraPlaces.map((p) => ({
-      ...p,
-      linkLabel: p.linkLabel ?? 'Open in Google Maps ↗',
-    })),
-  ]
-  return (
-    <div>
-      <TabTitle>Places</TabTitle>
-      <ul className="mt-6 space-y-4">
-        {places.map((p) => (
-          <li key={p.name}>
-            <a
-              href={p.mapsUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="block rounded-2xl bg-[var(--matcha-mist)] p-5 active:scale-[0.99]"
-            >
-              <p className="font-display text-xl text-[var(--matcha-deep)]">
-                {p.name}
-              </p>
-              <p className="mt-1 text-sm text-[var(--ink-soft)]">{p.address}</p>
-              <p className="mt-2 text-sm font-medium text-[var(--strawberry-deep)]">
-                {p.linkLabel}
-              </p>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
-// --- Info ------------------------------------------------------------------
-
-function InfoTab() {
+  const places: Place[] = [...venues, ...extraPlaces]
   return (
     <div className="space-y-10">
       <div>
-        <TabTitle>Good to know</TabTitle>
-        <div className="mt-4 space-y-3 text-[var(--ink-soft)]">
-          <p>
-            <strong className="text-[var(--ink)]">Weather:</strong> sunny and
-            warm during the day, around 25–27°C, mild at night.
-          </p>
-          <p>
-            <strong className="text-[var(--ink)]">Visa:</strong> foreigners
-            need one; the e-Visa is quick to get online.{' '}
-            <a
-              href={visaUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium text-[var(--matcha-deep)] underline underline-offset-2"
-            >
-              e-Visa portal ↗
-            </a>
-          </p>
-        </div>
+        <TabTitle>Places &amp; Contacts</TabTitle>
+        <ul className="mt-6 space-y-4">
+          {places.map((p) => (
+            <li key={p.name}>
+              <a
+                href={p.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="block rounded-2xl bg-[var(--matcha-mist)] p-5 active:scale-[0.99]"
+              >
+                <p className="font-display text-xl text-[var(--matcha-deep)]">
+                  {p.name}
+                </p>
+                <p className="mt-1 text-sm text-[var(--ink-soft)]">{p.address}</p>
+                <p className="mt-2 text-sm font-medium text-[var(--strawberry-deep)]">
+                  {p.linkLabel
+                    ? p.linkLabel
+                    : 'Open in Google Maps ↗'}
+                </p>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div>
@@ -335,7 +306,7 @@ function InfoTab() {
           Contacts
         </h2>
         {contacts.length === 0 ? (
-          <p className="mt-4 rounded-2xl bg-[var(--matcha-mist)] p-4 text-sm text-[var(--ink-soft)]">
+          <p className="mt-4 rounded-2xl bg-[var(--strawberry-mist)] p-4 text-sm text-[var(--ink-soft)]">
             The drivers' contacts, e.g. for coordinating your airport pickup,
             will be added here closer to the wedding.
           </p>
@@ -346,13 +317,13 @@ function InfoTab() {
               return (
                 <li
                   key={c.name}
-                  className="flex items-center justify-between rounded-2xl bg-[var(--matcha-mist)] p-4"
+                  className="flex items-center justify-between gap-3 rounded-2xl bg-[var(--strawberry-mist)] p-4"
                 >
                   <div>
                     <p className="font-medium text-[var(--ink)]">{c.name}</p>
                     <p className="text-sm text-[var(--ink-soft)]">{c.role}</p>
                   </div>
-                  <div className="flex gap-2 text-sm font-medium">
+                  <div className="flex shrink-0 gap-2 text-sm font-medium">
                     <a
                       href={`tel:${digits}`}
                       className="rounded-full border border-[var(--matcha)] px-3 py-1.5 text-[var(--matcha-deep)]"
@@ -376,53 +347,88 @@ function InfoTab() {
           </ul>
         )}
       </div>
+    </div>
+  )
+}
 
-      <div>
-        <h2 className="font-display text-2xl text-[var(--matcha-deep)]">
-          Dress code
-        </h2>
-        <ul className="mt-4 space-y-3">
-          {events.map((e) => (
-            <li key={e.title} className="border-l-2 border-[var(--strawberry-soft)] pl-4">
-              <p className="text-xs uppercase tracking-wider text-[var(--strawberry-deep)]">
-                {e.date} · {e.time}
-              </p>
-              <p className="font-medium text-[var(--ink)]">{e.title}</p>
-              <p className="text-sm text-[var(--ink-soft)]">{e.dressCode}</p>
-            </li>
+// --- FAQ -------------------------------------------------------------------
+
+function FaqTab() {
+  return (
+    <div>
+      <TabTitle>FAQ</TabTitle>
+      <div className="mt-6 space-y-8">
+        <Faq question="What's the weather like? What should I pack?">
+          <p>{weatherNote}</p>
+        </Faq>
+
+        <Faq question="Do I need a visa?">
+          <p>
+            Foreigners need a visa for India. The e-Visa is applied for online
+            and is usually quick; please do it well before your flight.
+          </p>
+          <a
+            href={visaUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-block font-medium text-[var(--matcha-deep)] underline underline-offset-2"
+          >
+            e-Visa portal ↗
+          </a>
+        </Faq>
+
+        <Faq question="What should I wear?">
+          {dressCodeNotes.map((n) => (
+            <p key={n}>{n}</p>
           ))}
-        </ul>
-      </div>
-
-      <div>
-        <h2 className="font-display text-2xl text-[var(--matcha-deep)]">
-          More details
-        </h2>
-        <div className="mt-4 grid grid-cols-2 gap-3 text-sm font-medium">
-          <FullSiteLink to="/travel">Travel &amp; FAQ</FullSiteLink>
-          <FullSiteLink to="/events">Dress code ideas</FullSiteLink>
-          <FullSiteLink to="/culture">Culture</FullSiteLink>
-          <FullSiteLink to="/">Full website</FullSiteLink>
-        </div>
+          <p className="text-sm">Tap an event for details:</p>
+          <ul className="space-y-2">
+            {events.map((e) => (
+              <li key={e.title}>
+                <details className="group rounded-2xl bg-[var(--matcha-mist)] px-4 py-3">
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-3 [&::-webkit-details-marker]:hidden">
+                    <span>
+                      <span className="block text-xs uppercase tracking-wider text-[var(--strawberry-deep)]">
+                        {e.date} · {e.time}
+                      </span>
+                      <span className="block font-medium text-[var(--ink)]">
+                        {e.title}
+                      </span>
+                      <span className="block text-sm text-[var(--ink-soft)]">
+                        {e.dressCode}
+                      </span>
+                    </span>
+                    <span className="mt-1 text-[var(--matcha-deep)] transition-transform group-open:rotate-180">
+                      ▾
+                    </span>
+                  </summary>
+                  <p className="mt-3 text-sm text-[var(--ink-soft)]">
+                    {e.dressCodeDetails}
+                  </p>
+                </details>
+              </li>
+            ))}
+          </ul>
+        </Faq>
       </div>
     </div>
   )
 }
 
-function FullSiteLink({
-  to,
+function Faq({
+  question,
   children,
 }: {
-  to: '/' | '/travel' | '/events' | '/culture'
+  question: string
   children: React.ReactNode
 }) {
   return (
-    <Link
-      to={to}
-      className="rounded-2xl border border-[var(--matcha)] px-4 py-3 text-center text-[var(--matcha-deep)]"
-    >
-      {children}
-    </Link>
+    <section>
+      <h2 className="font-display text-xl text-[var(--matcha-deep)]">
+        {question}
+      </h2>
+      <div className="mt-2 space-y-3 text-[var(--ink-soft)]">{children}</div>
+    </section>
   )
 }
 
@@ -468,11 +474,11 @@ function PinIcon() {
     </svg>
   )
 }
-function InfoIcon() {
+function FaqIcon() {
   return (
     <svg {...iconProps}>
       <circle cx="12" cy="12" r="8.5" />
-      <path d="M12 11v5M12 8h.01" />
+      <path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.4v.6M12 16.8h.01" />
     </svg>
   )
 }

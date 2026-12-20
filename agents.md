@@ -41,12 +41,14 @@ An installable PWA (no app store, no backend): guests open
 `/wedding/app/` and use "Install app" (Android) or Share → "Add to Home
 Screen" (iOS). Tabs: Home (countdown / today / next up, computed client-side
 in India time from `schedule` + `weddingYear`, plus the `appIntro` explainer and `appUpdates`, which can carry a map link for meeting points),
-Schedule, Places (`venues` + `extraPlaces`), Info (weather, visa,
-`contacts` — a "coming soon" note while empty — and short dress codes from `events`).
+Schedule, Places & Contacts (`venues` + `extraPlaces`, then `contacts` — a
+"coming soon" note while empty), FAQ (`weatherNote`, visa, `dressCodeNotes` and
+expandable per-event dress codes from `events`). The app deliberately has no
+links to the full website: they would open inside the installed app and be
+hard to get back from, so everything guests need lives in the app itself.
 
 - Only `/app` links the manifest (via its route `head`), so only it offers
-  install; manifest `scope` is `/wedding/app/`, links out to the full site
-  open in the in-app browser view.
+  install; manifest `scope` is `/wedding/app/`.
 - `public/app.webmanifest`, `public/app-sw.js` (service worker:
   network-first with a 4 s timeout for pages, cache-first for hashed
   `/assets/` and Google Fonts) and `public/icons/` are copied as-is to the
